@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para a Minha Bebê 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 45%, #dbeafe 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #1e3a5f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Fundo animado com corações e balões */
+    .floating-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -60px;
+      font-size: 24px;
+      opacity: 0.75;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(25deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Cartão principal */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(14, 116, 144, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      text-align: center;
+      animation: cardEnter 0.8s ease-out;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.9rem;
+      color: #0369a1;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .heart-pulse {
+      display: inline-block;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    .message {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 22px;
+      text-align: left;
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: 18px;
+      border-left: 4px solid #38bdf8;
+    }
+
+    .message p + p {
+      margin-top: 12px;
+    }
+
+    .highlight {
+      color: #0284c7;
+      font-weight: 700;
+    }
+
+    .question-box {
+      margin-top: 10px;
+    }
+
+    .question-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 56px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #btn-yes {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    #btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    #btn-no {
+      background: #e2e8f0;
+      color: #64748b;
+      position: relative;
+    }
+
+    .shy-hint {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 12px;
+      min-height: 20px;
+      font-style: italic;
+    }
+
+    /* Tela final após aceitar */
+    .accepted-screen {
+      display: none;
+      animation: cardEnter 0.6s ease-out;
+    }
+
+    .accepted-screen h2 {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.7rem;
+      color: #0284c7;
+      margin-bottom: 12px;
+    }
+
+    .accepted-screen p {
+      font-size: 1.02rem;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    .love-box {
+      background: linear-gradient(135deg, #e0f2fe, #dbeafe);
+      padding: 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      color: #0369a1;
+      font-size: 1.08rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-container" id="floating-container"></div>
+
+  <main class="card">
+    <!-- Tela inicial -->
+    <div id="ask-screen">
+      <span class="badge">Feito com todo meu carinho 💙</span>
+      <h1>Minha Bebê <span class="heart-pulse">💙</span></h1>
+
+      <div class="message">
+        <p>
+          Meu amor, fiz esse cantinho aqui só pra você porque eu não consigo ficar bem sabendo que te deixei chateada hoje.
+        </p>
+        <p>
+          Eu me arrependo muito do jeito que eu falei e agi na hora da cabeça quente. Você nunca mereceu ouvir nada que te magoasse, e eu jamais quero ser motivo da sua tristeza — ainda mais num dia em que tudo o que eu mais deveria fazer é cuidar de você.
+        </p>
+        <p>
+          <span class="highlight">Eu te amo muito, minha bebê 💙</span>. Você é a pessoa mais especial da minha vida, e eu prometo sempre me esforçar pra ser melhor pra nós dois.
+        </p>
+      </div>
+
+      <div class="question-box">
+        <div class="question-title">Você me desculpa, minha bebê? 🥺💙</div>
+        <div class="buttons">
+          <button id="btn-yes">Sim, eu desculpo 💙</button>
+          <button id="btn-no">Não</button>
+        </div>
+        <div class="shy-hint" id="shy-hint"></div>
+      </div>
+    </div>
+
+    <!-- Tela após clicar em Sim -->
+    <div id="accepted-screen" class="accepted-screen">
+      <div style="font-size: 3.2rem; margin-bottom: 8px;">🎈💙✨</div>
+      <h2>Obrigado, Minha Bebê!</h2>
+      <p>
+        Prometo te dar muitos abraços apertados, cuidar de você direitinho e compensar esse dia com muito carinho (e docinhos também!).
+      </p>
+      <div class="love-box">
+        Eu te amo infinito, minha bebê 💙<br>
+        Sempre seu!
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const container = document.getElementById('floating-container');
+    const symbols = ['💙', '🎈', '🩵', '✨', '💙', '🎈'];
+
+    // Cria corações e balões subindo continuamente
+    function createFloater(burst = false) {
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (burst ? (24 + Math.random() * 20) : (18 + Math.random() * 16)) + 'px';
+      const duration = burst ? (3 + Math.random() * 3) : (6 + Math.random() * 6);
+      el.style.animationDuration = duration + 's';
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, duration * 1000);
+    }
+
+    setInterval(() => createFloater(false), 650);
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => createFloater(false), i * 250);
+    }
+
+    // Botão "Não" foge no toque (iPhone) e no mouse
+    const btnNo = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+    const shyHint = document.getElementById('shy-hint');
+    const hints = [
+      "Opa, esse botão tá com defeito 😅💙",
+      "Tenta o azulzinho do lado, minha bebê 🥺",
+      "Esse botão não funciona hoje, eu te amo demais! 💙",
+      "Quase! Mas só vale clicar no Sim 🎈💙"
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton(e) {
+      if (e) e.preventDefault();
+      const maxX = 110;
+      const maxY = 70;
+      const randomX = (Math.random() * 2 - 1) * maxX;
+      const randomY = (Math.random() * 2 - 1) * maxY;
+
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      shyHint.textContent = hints[dodgeCount % hints.length];
+      dodgeCount++;
+
+      // Aumenta levemente o botão Sim a cada tentativa
+      const scale = Math.min(1 + dodgeCount * 0.06, 1.35);
+      btnYes.style.transform = `scale(${scale})`;
+    }
+
+    btnNo.addEventListener('touchstart', dodgeButton, { passive: false });
+    btnNo.addEventListener('mouseover', dodgeButton);
+    btnNo.addEventListener('click', dodgeButton);
+
+    // Ação ao clicar em Sim
+    btnYes.addEventListener('click', () => {
+      document.getElementById('ask-screen').style.display = 'none';
+      document.getElementById('accepted-screen').style.display = 'block';
+
+      // Explosão de corações azuis e balões
+      for (let i = 0; i < 35; i++) {
+        setTimeout(() => createFloater(true), i * 80);
+      }
+    });
+  </script>
+</body>
+</html>
