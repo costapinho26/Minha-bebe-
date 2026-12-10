@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Para a Minha Bebê 💙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -12,210 +15,142 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
-      background: radial-gradient(circle at 50% 15%, #11325c 0%, #081830 55%, #040b18 100%);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #f8fafc;
-      overflow-x: hidden;
       min-height: 100vh;
-    }
-
-    /* Camada dos balões e corações 3D subindo devagar */
-    #sky-layer {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
-
-    .floating-3d {
-      position: absolute;
-      bottom: -140px;
-      will-change: transform, opacity;
-      animation: riseSlow linear forwards;
-      filter: drop-shadow(0 14px 22px rgba(0, 10, 30, 0.55));
-    }
-
-    @keyframes riseSlow {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(-4deg) scale(0.92);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.95;
-      }
-      50% {
-        transform: translate3d(18px, -55vh, 0) rotate(4deg) scale(1);
-        opacity: 0.95;
-      }
-      88% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate3d(-14px, -125vh, 0) rotate(-3deg) scale(1.04);
-        opacity: 0;
-      }
-    }
-
-    /* Barra de progresso no topo */
-    .progress-bar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 4px;
-      width: 0%;
-      background: linear-gradient(90deg, #38bdf8, #60a5fa, #bae6fd);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
-      z-index: 20;
-    }
-
-    /* Conteúdo principal */
-    .container {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 450px;
-      margin: 0 auto;
-      padding: 0 20px 100px;
-    }
-
-    /* Tela inicial */
-    .hero {
-      min-height: 92vh;
-      min-height: 92dvh;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 45%, #dbeafe 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #1e3a5f;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
+      overflow-x: hidden;
+      padding: 24px 18px;
+      position: relative;
+    }
+
+    /* Fundo com corações e balões subindo devagar */
+    .floating-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floater {
+      position: absolute;
+      bottom: -60px;
+      opacity: 0;
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(-6deg) scale(0.95);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.78;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(12deg) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    /* Cartão principal */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 50px rgba(14, 116, 144, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.95);
       text-align: center;
-      padding: 36px 12px;
+      animation: cardEnter 0.7s ease-out;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .badge {
       display: inline-block;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1px solid rgba(125, 211, 252, 0.38);
-      color: #bae6fd;
+      background: #e0f2fe;
+      color: #0284c7;
       font-size: 0.82rem;
-      font-weight: 600;
-      padding: 7px 16px;
+      font-weight: 700;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
     }
 
-    .hero h1 {
-      font-size: 2.7rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(135deg, #ffffff 10%, #7dd3fc 65%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    h1 {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.9rem;
+      color: #0369a1;
+      line-height: 1.1;
       margin-bottom: 16px;
     }
 
-    .hero p {
-      font-size: 1.06rem;
-      color: #e2e8f0;
-      max-width: 330px;
-      line-height: 1.65;
+    .heart-pulse {
+      display: inline-block;
+      animation: pulse 1.5s infinite;
     }
 
-    .scroll-hint {
-      margin-top: 46px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      color: #7dd3fc;
-      font-size: 0.84rem;
-      font-weight: 600;
-      animation: floatCue 2.2s ease-in-out infinite;
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
     }
 
-    @keyframes floatCue {
-      0%, 100% { transform: translateY(0); opacity: 0.75; }
-      50% { transform: translateY(9px); opacity: 1; }
+    .message {
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #334155;
+      margin-bottom: 24px;
+      text-align: left;
+      background: #f8fafc;
+      padding: 20px 18px;
+      border-radius: 18px;
+      border-left: 4px solid #38bdf8;
     }
 
-    /* Blocos da mensagem */
-    .story-section {
-      min-height: 58vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 26px 0;
+    .message p + p {
+      margin-top: 13px;
     }
 
-    .card {
-      width: 100%;
-      background: rgba(13, 31, 61, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(147, 197, 253, 0.28);
-      border-top: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 26px;
-      padding: 28px 24px;
-      box-shadow: 0 20px 50px rgba(2, 8, 23, 0.65);
-      transition: transform 0.6s ease, box-shadow 0.6s ease;
-    }
-
-    .card.in-view {
-      transform: translateY(-4px);
-      box-shadow: 0 24px 60px rgba(14, 165, 233, 0.2);
-      border-color: rgba(125, 211, 252, 0.48);
-    }
-
-    .step-label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1.3px;
-      color: #38bdf8;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      font-size: 1.06rem;
-      line-height: 1.75;
-      color: #f1f5f9;
-    }
-
-    .card strong {
-      color: #7dd3fc;
+    .highlight {
+      color: #0284c7;
       font-weight: 700;
     }
 
-    /* Bloco final */
-    .final-section {
-      min-height: 72vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+    .question-box {
+      margin-top: 8px;
     }
 
-    .final-title {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #7dd3fc;
-      margin-bottom: 12px;
-    }
-
-    .final-text {
-      font-size: 1.03rem;
-      color: #cbd5e1;
-      line-height: 1.6;
-      margin-bottom: 26px;
+    .question-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 18px;
     }
 
     .buttons {
@@ -223,24 +158,25 @@
       justify-content: center;
       align-items: center;
       gap: 14px;
-      min-height: 60px;
+      min-height: 56px;
       position: relative;
     }
 
     button {
       border: none;
       border-radius: 999px;
-      padding: 15px 26px;
+      padding: 14px 26px;
+      font-family: 'Quicksand', sans-serif;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     #btn-yes {
-      background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
       color: #ffffff;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.48);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
     }
 
     #btn-yes:active {
@@ -248,156 +184,162 @@
     }
 
     #btn-no {
-      background: rgba(255, 255, 255, 0.12);
-      color: #94a3b8;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #e2e8f0;
+      color: #64748b;
       position: relative;
     }
 
-    .hint-msg {
-      font-size: 0.86rem;
-      color: #7dd3fc;
-      margin-top: 14px;
-      min-height: 22px;
+    .shy-hint {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 12px;
+      min-height: 20px;
       font-style: italic;
     }
 
-    .accepted-box {
+    /* Tela final após aceitar */
+    .accepted-screen {
       display: none;
-      animation: fadeScale 0.5s ease-out;
+      animation: cardEnter 0.6s ease-out;
     }
 
-    @keyframes fadeScale {
-      from { opacity: 0; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1); }
+    .accepted-screen h2 {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.7rem;
+      color: #0284c7;
+      margin-bottom: 12px;
     }
 
-    .love-banner {
-      margin-top: 18px;
+    .accepted-screen p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    .love-box {
+      background: linear-gradient(135deg, #e0f2fe, #dbeafe);
       padding: 18px;
       border-radius: 20px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.25));
-      border: 1px solid rgba(125, 211, 252, 0.45);
-      color: #e0f2fe;
       font-weight: 700;
-      font-size: 1.08rem;
-      line-height: 1.55;
+      color: #0369a1;
+      font-size: 1.06rem;
+      margin-top: 10px;
     }
   </style>
 </head>
 <body>
 
-  <div class="progress-bar" id="progress-bar"></div>
-  <div id="sky-layer"></div>
+  <div class="floating-container" id="floating-container"></div>
 
-  <main class="container">
-    <!-- Abertura -->
-    <section class="hero">
-      <div class="badge">💙 Feito pensando em você</div>
-      <h1>Minha Bebê 💙</h1>
-      <p>Desce bem devagar e lê com carinho o que eu fiz pra você…</p>
-      <div class="scroll-hint">
-        <span>Deslize para baixo</span>
-        <span style="font-size: 1.3rem;">↓</span>
-      </div>
-    </section>
+  <main class="card">
+    <!-- Tela inicial -->
+    <div id="ask-screen">
+      <span class="badge">De coração aberto 💙</span>
+      <h1>Minha Bebê <span class="heart-pulse">💙</span></h1>
 
-    <!-- Parte 1 -->
-    <section class="story-section">
-      <div class="card">
-        <span class="step-label">01 • Do fundo do coração</span>
+      <div class="message">
         <p>
-          Meu amor, eu não consigo ficar bem sabendo que te deixei chateada hoje. Desde a hora que aconteceu, meu pensamento só ficou em você e em como eu queria voltar atrás e fazer diferente.
+          Amor, escrevi isso aqui porque desde a hora em que a gente se desentendeu eu não parei de pensar em você e no quanto eu fui injusto na forma de falar.
+        </p>
+        <p>
+          Quando a cabeça esquenta, a gente acaba falando coisas no impulso que não refletem nem um pouco o que sentimos de verdade. Olhando agora com calma, eu sinto um aperto enorme no peito por ter deixado uma situação boba virar motivo pra te magoar e estragar o nosso momento.
+        </p>
+        <p>
+          Eu me arrependo muito mesmo. Você não merecia ter passado por esse estresse, ainda mais num dia em que tudo o que eu mais deveria fazer era estar do seu lado cuidando de você, e não sendo mais um peso.
+        </p>
+        <p>
+          Você é a pessoa que eu mais amo e mais quero bem nessa vida. Não existe orgulho nenhum que valha ver você triste por minha causa. <span class="highlight">Me perdoa de verdade, minha bebê 💙</span>. Eu prometo aprender com isso e ser muito mais paciente e cuidadoso com você.
         </p>
       </div>
-    </section>
 
-    <!-- Parte 2 -->
-    <section class="story-section">
-      <div class="card">
-        <span class="step-label">02 • Meu arrependimento</span>
-        <p>
-          Eu me arrependo muito do jeito que eu falei e agi na hora da cabeça quente. <strong>Você nunca mereceu ouvir nada que te magoasse</strong>, e eu jamais quero ser motivo da sua tristeza — ainda mais num dia em que tudo o que eu mais quero é cuidar de você.
-        </p>
-      </div>
-    </section>
-
-    <!-- Parte 3 -->
-    <section class="story-section">
-      <div class="card">
-        <span class="step-label">03 • O que você é pra mim</span>
-        <p>
-          Você é a pessoa mais especial da minha vida, meu porto seguro e quem faz meus dias melhores. <strong>Eu te amo muito, minha bebê 💙</strong>, e prometo sempre me esforçar pra te tratar com toda paciência e carinho do mundo.
-        </p>
-      </div>
-    </section>
-
-    <!-- Final -->
-    <section class="final-section">
-      <div class="card">
-        <div id="ask-box">
-          <div class="final-title">Você me desculpa? 🥺💙</div>
-          <p class="final-text">
-            Prometo cuidar de você direitinho e compensar esse dia com muitos abraços apertados.
-          </p>
-          <div class="buttons">
-            <button id="btn-yes">Sim, eu desculpo 💙</button>
-            <button id="btn-no">Não</button>
-          </div>
-          <div class="hint-msg" id="hint-msg"></div>
+      <div class="question-box">
+        <div class="question-title">Você me desculpa, minha bebê? 🥺💙</div>
+        <div class="buttons">
+          <button id="btn-yes">Sim, eu desculpo 💙</button>
+          <button id="btn-no">Não</button>
         </div>
-
-        <div id="accepted-box" class="accepted-box">
-          <div class="final-title">Obrigado, Minha Bebê! 💙</div>
-          <p class="final-text">
-            Você acabou de deixar meu coração em paz de novo. Já tô indo cuidar de você!
-          </p>
-          <div class="love-banner">
-            Eu te amo infinito, minha bebê 💙<br>
-            Sempre seu!
-          </div>
-        </div>
+        <div class="shy-hint" id="shy-hint"></div>
       </div>
-    </section>
+    </div>
+
+    <!-- Tela após clicar em Sim -->
+    <div id="accepted-screen" class="accepted-screen">
+      <div style="font-size: 3.1rem; margin-bottom: 8px;">🎈💙✨</div>
+      <h2>Obrigado, Minha Bebê!</h2>
+      <p>
+        Você não faz ideia do alívio que dá saber que a gente tá bem de novo. Prometo cuidar de você direitinho hoje e sempre.
+      </p>
+      <div class="love-box">
+        Eu te amo muito, minha bebê 💙<br>
+        Sempre seu!
+      </div>
+    </div>
   </main>
 
   <script>
-    // ====================================================
-    // 1. BALÕES E CORAÇÕES 3D SUBINDO DE VEZ EM QUANDO
-    // ====================================================
-    const skyLayer = document.getElementById('sky-layer');
+    const container = document.getElementById('floating-container');
+    const symbols = ['💙', '🎈', '🩵', '🎈'];
 
-    // Paletas 3D metálicas/brilhantes em azul
-    const palettes = [
-      { light: '#bae6fd', mid: '#0ea5e9', dark: '#0369a1' },
-      { light: '#93c5fd', mid: '#2563eb', dark: '#1e3a8a' },
-      { light: '#e0f2fe', mid: '#38bdf8', dark: '#0284c7' }
-    ];
+    // Sobe um coração ou balão de vez em quando, bem suave
+    function createFloater(burst = false) {
+      const el = document.createElement('div');
+      el.className = 'floater';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = (5 + Math.random() * 88) + 'vw';
+      el.style.fontSize = (burst ? (24 + Math.random() * 16) : (22 + Math.random() * 12)) + 'px';
+      const duration = burst ? (4 + Math.random() * 2.5) : (9 + Math.random() * 4);
+      el.style.animationDuration = duration + 's';
+      container.appendChild(el);
 
-    let idCounter = 0;
-
-    function createBalloon3DSVG(palette, size) {
-      const uid = 'b_' + (++idCounter);
-      return `
-        <svg width="${size}" height="${Math.round(size * 1.55)}" viewBox="0 0 100 155" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="${uid}" cx="32%" cy="28%" r="68%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-              <stop offset="22%" stop-color="${palette.light}"/>
-              <stop offset="65%" stop-color="${palette.mid}"/>
-              <stop offset="100%" stop-color="${palette.dark}"/>
-            </radialGradient>
-          </defs>
-          <!-- Cordinha do balão -->
-          <path d="M50 96 Q44 115 52 132 T48 153" stroke="#bae6fd" stroke-width="1.6" stroke-opacity="0.55" fill="none"/>
-          <!-- Nó do balão -->
-          <polygon points="46,95 54,95 50,88" fill="${palette.dark}"/>
-          <!-- Corpo 3D do balão -->
-          <path d="M50 8 C74 8 88 26 88 48 C88 70 67 86 50 90 C33 86 12 70 12 48 C12 26 26 8 50 8 Z" fill="url(#${uid})"/>
-          <!-- Reflexo especular de luz -->
-          <ellipse cx="33" cy="30" rx="7" ry="13" transform="rotate(-22 33 30)" fill="#ffffff" fill-opacity="0.45"/>
-        </svg>
-      `;
+      setTimeout(() => {
+        el.remove();
+      }, duration * 1000);
     }
 
-    function createHeart3DSVG
+    // Começa com apenas 2 subindo e solta 1 novo a cada 2.2 segundos
+    createFloater(false);
+    setTimeout(() => createFloater(false), 1100);
+    setInterval(() => createFloater(false), 2200);
+
+    // Botão "Não" foge no toque e no mouse
+    const btnNo = document.getElementById('btn-no');
+    const btnYes = document.getElementById('btn-yes');
+    const shyHint = document.getElementById('shy-hint');
+    const hints = [
+      "Opa, esse botão tá com defeito 😅💙",
+      "Tenta o azulzinho do lado, minha bebê 🥺",
+      "Esse botão não funciona hoje, eu te amo demais! 💙",
+      "Quase! Mas só vale clicar no Sim 🎈💙"
+    ];
+    let dodgeCount = 0;
+
+    function dodgeButton(e) {
+      if (e) e.preventDefault();
+      const randomX = (Math.random() * 2 - 1) * 105;
+      const randomY = (Math.random() * 2 - 1) * 65;
+
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+      shyHint.textContent = hints[dodgeCount % hints.length];
+      dodgeCount++;
+
+      const scale = Math.min(1 + dodgeCount * 0.06, 1.32);
+      btnYes.style.transform = `scale(${scale})`;
+    }
+
+    btnNo.addEventListener('touchstart', dodgeButton, { passive: false });
+    btnNo.addEventListener('mouseover', dodgeButton);
+    btnNo.addEventListener('click', dodgeButton);
+
+    // Ação ao clicar em Sim
+    btnYes.addEventListener('click', () => {
+      document.getElementById('ask-screen').style.display = 'none';
+      document.getElementById('accepted-screen').style.display = 'block';
+
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => createFloater(true), i * 110);
+      }
+    });
+  </script>
+</body>
+</html>
